@@ -29,3 +29,13 @@ This notion of closure is very loose and not really a classical notion of closur
 4) Cut all perpendicular splines at the intersection points with the primary spline.
 5) Connect the cut splines with the primary spline using SplineConcepts::Geomtry::fillbetween.
 6) Repeat for all splines.
+
+## Example of a usual closure
+
+<img src="https://github.com/user-attachments/assets/fe4c4940-25d5-4044-a993-ffb879b6cd7e" alt="usual closure" width="400px" style="display: block; margin: auto;background: white;">
+
+A) Consider a spherical mesh that is defined through a set of splines.
+
+B) These splines (in this example) are quadratic Bezier splines.
+
+C) The "closure" in this case uses the fillbetween function to connect splines, where the spline shown in grey is interpolated towards the next spline along our primary spline.
