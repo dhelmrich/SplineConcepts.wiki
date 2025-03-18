@@ -78,4 +78,12 @@ The setup of an RSML file is as follows. The structure if based off XML, with th
 
 By definition, XML is extensible. This also means that very quickly, there could be deviations in terms of the interpretation of this file format. Other file formats do not encounter this issue, but are also by definition more restrictive regarding what data can be stored.
 
-## 
+
+
+## Proposal: RSML Shape Extensions
+
+We propose to extend RSML to store more data, such as organ shape data, in a more structured way. This is done by adding a new tag `<shape>` to the RSML file. Using this tag, it would be possible to store certain parts of the data that are not directly related to how the plant is simulated or represented in CPlantBox, but rather to store additional information that is relevant for the geometrization and usage in other software such as Unreal Engine or DART or HELIOS.
+
+### Example: Pseudostem Visualization
+
+A Pseudostem is functionally a type of stem, but it is not a stem in the classical sense. It is a collection of leaf sheaths that are tightly packed together. To visualize this, however, it is necessary to know the shape of the individual leaf sheaths. This is not possible with the current RSML format, particularly considering that using a standard organ description for this would be misleading, but also trying to use the leaf organs collectively by using their shape would be too complex and not visualize very well.
