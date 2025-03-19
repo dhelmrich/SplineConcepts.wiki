@@ -10,7 +10,7 @@ We extend RSML to accommodate more functional and even more structural informati
 
 The setup of an RSML file is as follows. The structure if based off XML, with the main tags being `<scene>`, `<plant>`, and `<organ>` (mostly specific, such as `<root>`). The shape and further information, such as age, is stored in `<geometry><polyline>` and `<properties>` respectively.
 
-<details open>
+<details closed>
 <summary>RSML File structure example</summary>
 
 ```xml
