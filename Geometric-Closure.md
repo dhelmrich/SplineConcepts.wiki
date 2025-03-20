@@ -8,7 +8,9 @@ A mesh $M$ consists of a set of splines $\lbrace S_1, \cdots, S_2\rbrace$ and a 
 
 Splines are defined as any path through space: $`S:\mathbb{R}^{+}\supseteq\mathscr{D}(S)\ni t\mapsto S(t) \in \mathbb{R}^3`$
 
-$\mathscr{D}$ is the definition set of a spline, but while the distance between two $\Delta t$ should be the same by means of implementation, these parameters are not correlated to each other.
+$\mathscr{D}$ is the definition set of a spline, but while the distance between two $`\Delta t \in \mathscr{D}(S_1), \Delta t \in \mathscr{D}(S_2)`$ should be the same by means of implementation, these parameters are not correlated to each other.
+
+Splines $S_1$ and $S_2$ are adjacent to each other if marked as adjacent. This is an explicit marking and requires the perpendicularity of the splines, which is made sure. The set of adjacent splines for $S_1$ is $`\mathcal{A}(S_1)`$.
 
 ## Closure
 
@@ -18,20 +20,18 @@ We only look at a section. If there is something about the mesh that is not clos
 
 **Closure**: A mesh is closed if $\forall S \in M : \exists S' \in M : S \perp S'$.
 
-This notion of closure is very loose and not really a classical notion of closure, but the important part is that the connection of two splines (probably explicit, because the system should not be bothered to have to find intersections) is sufficient to produce triangles.
+This notion of closure is very loose and not really a classical notion of closure, but the important part is that the connection of two splines (through being adjacent) is sufficient to produce triangles.
 
 **Extrusion**: If $S \in M$ is being extruded using a base shape $G$, then $S$ can be closed using $G$, by connecting copies of $G$ that are being placed along the spline. This is the geometrization version that produces plant meshes in [CPlantBox](https://github.com/Plant-Root-Soil-Interactions-Modelling/CPlantBox/pull/101) currently.
 
-**Ring Closure**: if $S \in M$ is a ring, then it is closed by definition. This leads to undefined behavior, but visual feedback is given to the user. A ring is closed to a mesh by connecting a linspace between the first and last point of the ring.
+**Ring Closure**: if $S \in M$ is a ring, then it is closed by definition. This leads to undefined behavior, but visual feedback is given to the user. A ring is closed to a mesh by connecting a linspace between the first and last point of the ring. We are using `kMeans` to identify good center points for triangulization, until we find a better solution. "Ring" here means that the spline is connected with itself and does not refer to a geometric shape.
 
 ## Geometrization
 
-1) Find a global grid that can be used across the section.
-2) The geometrization can be done if all splines are closed and not degenerate.
-3) Choose a primary spline per segment. This primary spline should have the most intersections.
-4) Cut all perpendicular splines at the intersection points with the primary spline.
-5) Connect the cut splines with the primary spline using SplineConcepts::Geomtry::fillbetween.
-6) Repeat for all splines.
+1) Identify subset of primary splines $`S_P`$: $`\min \left\vert S_P\right\vert`$ such that $`\mathcal{A}(S_P) = M`$. The adjacent splines must cover the whole space.
+2) Split $`S \in M \setminus S_P`$ such that each end is now connected to a primary spline. This is mostly for simplicity when triangulating.
+3) Interpolate splines, yielding a map $`\mathcal{C}_{S^\ast}: S^\ast \in \left(M \setminus S_P\right), t \in \mathcal{D}(S_P) \mapsto S_t`$. With a new spline $S_t$ at each point.
+4) Using the splines $S_t$ and $S_{t + \Delta t}$, use the `fillbetween` function to triangulate.
 
 ## Example of a usual closure
 
