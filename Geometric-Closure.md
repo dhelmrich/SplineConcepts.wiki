@@ -16,9 +16,9 @@ Splines $S_1$ and $S_2$ are adjacent to each other if marked as adjacent. This i
 
 We only look at a section. If there is something about the mesh that is not closed, but individually they are closed, then the mesh just consists of two meshes.
 
-**Perpentidularity**: $`S_1 \perp S_2`$ if $`\exists t \in \mathscr{D}(S_1) \wedge \exists t' \in \mathscr{D}(S_2) : S_1(t) = S_2(t')`$.
+**Perpentidularity**: $`S_1 \perp S_2`$ iff $`\exists t \in \mathscr{D}(S_1) \wedge \exists t' \in \mathscr{D}(S_2) : S_1(t) = S_2(t')`$.
 
-**Closure**: A mesh is closed if $\forall S \in M : \exists S' \in M : S \perp S'$.
+**Closure**: A mesh is closed iff $\forall S \in M : \exists S' \in M : S \perp S'$.
 
 This notion of closure is very loose and not really a classical notion of closure, but the important part is that the connection of two splines (through being adjacent) is sufficient to produce triangles.
 
