@@ -33,6 +33,15 @@ This notion of closure is very loose and not really a classical notion of closur
 3) Interpolate splines, yielding a map $`\mathcal{C}_{S^\ast}: S^\ast \in \left(M \setminus S_P\right), t \in \mathcal{D}(S_P) \mapsto S_t`$. With a new spline $S_t$ at each point.
 4) Using the splines $S_t$ and $S_{t + \Delta t}$, use the `fillbetween` function to triangulate.
 
+### fillBetween function
+
+The fill between function follows the following steps:
+
+1) Allocate points by sampling the spline in the $`\left[0,T\right]`$ interal.
+2) Allocate normals and tangents by sampling spline derivatives.
+3) UV coords are dependent on the adjunct map (pending implementation)
+4) Finally, triangles are evaluated by progressing through the points. If A has more points than B, then a random subset of B will be used for wedges.
+
 ## Example of a usual closure
 
 <img src="https://github.com/user-attachments/assets/fe4c4940-25d5-4044-a993-ffb879b6cd7e" alt="usual closure" width="400px" style="display: block; margin: auto;background: white;">
