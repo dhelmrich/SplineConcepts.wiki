@@ -8,7 +8,15 @@ A mesh $M$ consists of a set of splines $\lbrace S_1, \cdots, S_2\rbrace$ and a 
 
 Splines are defined as any path through space: $`S:\mathbb{R}^{+}\supseteq\mathscr{D}(S)\ni t\mapsto S(t) \in \mathbb{R}^3`$
 
-$\mathscr{D}$ is the definition set of a spline, but while the distance between two $`\Delta t \in \mathscr{D}(S_1), \Delta t \in \mathscr{D}(S_2)`$ should be the same by means of implementation, these parameters are not correlated to each other.
+$\mathscr{D}$ is the definition set of a spline, but while the arc length (i.e., the path integral) between two parameter values $t, t+\Delta t$ in $`\mathscr{D}(S_1)`$ and $`\mathscr{D}(S_2)`$ should be the same by means of implementation, these parameters themselves are not correlated to each other.
+
+The arc length (path integral) between two parameter values $t$ and $t+\Delta t$ for a spline $S$ is given by:
+
+$$
+L_{[t, t+\Delta t]} = \int_{t}^{t+\Delta t} \left\| \frac{dS}{dt}(\tau) \right\| d\tau
+$$
+
+For implementation, this arc length should be uniform for corresponding intervals on $S_1$ and $S_2$, even though the parameterizations $t$ and $t'$ themselves are not directly correlated.
 
 Splines $S_1$ and $S_2$ are adjacent to each other if marked as adjacent. This is an explicit marking and requires the perpendicularity of the splines, which is made sure. The set of adjacent splines for $S_1$ is $`\mathcal{A}(S_1)`$.
 
